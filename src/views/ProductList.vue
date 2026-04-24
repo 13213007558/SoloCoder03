@@ -11,7 +11,12 @@
           />
         </el-form-item>
         <el-form-item label="分类">
-          <el-select v-model="searchForm.category" placeholder="全部分类" clearable>
+          <el-select
+            v-model="searchForm.category"
+            placeholder="全部分类"
+            clearable
+            @change="handleSearch"
+          >
             <el-option
               v-for="item in categories"
               :key="item.id"
@@ -21,7 +26,12 @@
           </el-select>
         </el-form-item>
         <el-form-item label="状态">
-          <el-select v-model="searchForm.status" placeholder="全部状态" clearable>
+          <el-select
+            v-model="searchForm.status"
+            placeholder="全部状态"
+            clearable
+            @change="handleSearch"
+          >
             <el-option label="上架中" value="active" />
             <el-option label="已下架" value="inactive" />
             <el-option label="草稿" value="draft" />

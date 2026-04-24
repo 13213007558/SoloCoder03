@@ -135,36 +135,38 @@
         </template>
 
         <el-table :data="form.specs" style="width: 100%">
-          <el-table-column label="规格名称" width="200">
+          <el-table-column label="规格名称" min-width="150">
             <template #default="{ row, $index }">
               <el-input v-model="row.name" placeholder="如：颜色、尺寸" />
             </template>
           </el-table-column>
-          <el-table-column label="规格值" width="200">
+          <el-table-column label="规格值" min-width="150">
             <template #default="{ row }">
               <el-input v-model="row.value" placeholder="如：红色、XL" />
             </template>
           </el-table-column>
-          <el-table-column label="加价" width="150">
+          <el-table-column label="加价" width="180">
             <template #default="{ row }">
               <el-input-number
                 v-model="row.price"
                 :min="0"
                 :precision="2"
                 controls-position="right"
+                class="spec-input-number"
               />
             </template>
           </el-table-column>
-          <el-table-column label="库存">
+          <el-table-column label="库存" min-width="150">
             <template #default="{ row }">
               <el-input-number
                 v-model="row.stock"
                 :min="0"
                 controls-position="right"
+                class="spec-input-number"
               />
             </template>
           </el-table-column>
-          <el-table-column label="操作" width="100">
+          <el-table-column label="操作" width="80">
             <template #default="{ $index }">
               <el-button type="danger" text @click="removeSpec($index)">
                 <el-icon><Delete /></el-icon>
@@ -441,5 +443,26 @@ onMounted(() => {
   display: flex;
   justify-content: flex-end;
   gap: 15px;
+}
+
+.spec-input-number {
+  width: 100%;
+}
+
+.spec-input-number :deep(.el-input__wrapper) {
+  padding-right: 24px;
+}
+
+.spec-input-number :deep(.el-input-number__decrease),
+.spec-input-number :deep(.el-input-number__increase) {
+  width: 20px;
+}
+
+.form-card :deep(.el-table .cell) {
+  overflow: visible;
+}
+
+.form-card :deep(.el-table td.el-table__cell) {
+  overflow: visible;
 }
 </style>
