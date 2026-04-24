@@ -297,8 +297,14 @@ const removeSpec = (index: number) => {
 }
 
 const handleImageChange = (file: UploadFile, fileList: UploadUserFile[]) => {
-  imageFileList.value = fileList
-  form.images = fileList.map(f => f.url || `https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=${encodeURIComponent(`product image ${f.name}`)}&image_size=square`)
+  const fileWithUrl = fileList.map(f => {
+    if (!f.url && f.raw) {
+      f.url = URL.createObjectURL(f.raw)
+    }
+    return f
+  })
+  imageFileList.value = fileWithUrl
+  form.images = fileWithUrl.map(f => f.url || '')
 }
 
 const handleImagePreview = (uploadFile: UploadFile) => {
