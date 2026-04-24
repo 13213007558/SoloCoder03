@@ -8,6 +8,7 @@
             placeholder="商品名称"
             clearable
             @keyup.enter="handleSearch"
+            style="width: 300px"
           />
         </el-form-item>
         <el-form-item label="分类">
@@ -16,6 +17,7 @@
             placeholder="全部分类"
             clearable
             @change="handleSearch"
+            style="width: 200px"
           >
             <el-option
               v-for="item in categories"
@@ -31,6 +33,7 @@
             placeholder="全部状态"
             clearable
             @change="handleSearch"
+            style="width: 200px"
           >
             <el-option label="上架中" value="active" />
             <el-option label="已下架" value="inactive" />
@@ -52,84 +55,86 @@
     </el-card>
 
     <el-card class="table-card">
-      <el-table
-        :data="tableData"
-        v-loading="loading"
-        stripe
-        border
-        @sort-change="handleSortChange"
-        :default-sort="{ prop: 'createdAt', order: 'descending' }"
-      >
-        <el-table-column prop="id" label="ID" width="80" sortable="custom" />
-        <el-table-column prop="name" label="商品名称" min-width="200" sortable="custom">
-          <template #default="{ row }">
-            <div class="product-name-cell">
-              <el-image
-                :src="row.images[0]"
-                :preview-src-list="row.images"
-                fit="cover"
-                class="product-image"
-              />
-              <span class="product-name">{{ row.name }}</span>
-            </div>
-          </template>
-        </el-table-column>
-        <el-table-column prop="category" label="分类" width="120" sortable="custom" />
-        <el-table-column prop="price" label="价格" width="120" sortable="custom">
-          <template #default="{ row }">
-            <span class="price">¥{{ row.price.toFixed(2) }}</span>
-          </template>
-        </el-table-column>
-        <el-table-column prop="stock" label="库存" width="100" sortable="custom">
-          <template #default="{ row }">
-            <el-tag :type="row.stock < 50 ? 'danger' : 'success'">
-              {{ row.stock }}
-            </el-tag>
-          </template>
-        </el-table-column>
-        <el-table-column prop="status" label="状态" width="100">
-          <template #default="{ row }">
-            <el-tag :type="getStatusType(row.status)">
-              {{ getStatusLabel(row.status) }}
-            </el-tag>
-          </template>
-        </el-table-column>
-        <el-table-column prop="createdAt" label="创建时间" width="180" sortable="custom">
-          <template #default="{ row }">
-            {{ formatDate(row.createdAt) }}
-          </template>
-        </el-table-column>
-        <el-table-column label="操作" width="200" fixed="right">
-          <template #default="{ row }">
-            <el-button type="primary" link @click="handleEdit(row)">
-              <el-icon><Edit /></el-icon>
-              编辑
-            </el-button>
-            <el-button
-              v-if="row.status === 'active'"
-              type="warning"
-              link
-              @click="handleToggleStatus(row)"
-            >
-              <el-icon><Close /></el-icon>
-              下架
-            </el-button>
-            <el-button
-              v-else
-              type="success"
-              link
-              @click="handleToggleStatus(row)"
-            >
-              <el-icon><Check /></el-icon>
-              上架
-            </el-button>
-            <el-button type="danger" link @click="handleDelete(row)">
-              <el-icon><Delete /></el-icon>
-              删除
-            </el-button>
-          </template>
-        </el-table-column>
-      </el-table>
+      <div class="table-container">
+        <el-table
+          :data="tableData"
+          v-loading="loading"
+          stripe
+          border
+          @sort-change="handleSortChange"
+          :default-sort="{ prop: 'createdAt', order: 'descending' }"
+        >
+          <el-table-column prop="id" label="ID" width="80" sortable="custom" />
+          <el-table-column prop="name" label="商品名称" min-width="200" sortable="custom">
+            <template #default="{ row }">
+              <div class="product-name-cell">
+                <el-image
+                  :src="row.images[0]"
+                  :preview-src-list="row.images"
+                  fit="cover"
+                  class="product-image"
+                />
+                <span class="product-name">{{ row.name }}</span>
+              </div>
+            </template>
+          </el-table-column>
+          <el-table-column prop="category" label="分类" width="120" sortable="custom" />
+          <el-table-column prop="price" label="价格" width="120" sortable="custom">
+            <template #default="{ row }">
+              <span class="price">¥{{ row.price.toFixed(2) }}</span>
+            </template>
+          </el-table-column>
+          <el-table-column prop="stock" label="库存" width="100" sortable="custom">
+            <template #default="{ row }">
+              <el-tag :type="row.stock < 50 ? 'danger' : 'success'">
+                {{ row.stock }}
+              </el-tag>
+            </template>
+          </el-table-column>
+          <el-table-column prop="status" label="状态" width="100">
+            <template #default="{ row }">
+              <el-tag :type="getStatusType(row.status)">
+                {{ getStatusLabel(row.status) }}
+              </el-tag>
+            </template>
+          </el-table-column>
+          <el-table-column prop="createdAt" label="创建时间" width="180" sortable="custom">
+            <template #default="{ row }">
+              {{ formatDate(row.createdAt) }}
+            </template>
+          </el-table-column>
+          <el-table-column label="操作" width="200" fixed="right">
+            <template #default="{ row }">
+              <el-button type="primary" link @click="handleEdit(row)">
+                <el-icon><Edit /></el-icon>
+                编辑
+              </el-button>
+              <el-button
+                v-if="row.status === 'active'"
+                type="warning"
+                link
+                @click="handleToggleStatus(row)"
+              >
+                <el-icon><Close /></el-icon>
+                下架
+              </el-button>
+              <el-button
+                v-else
+                type="success"
+                link
+                @click="handleToggleStatus(row)"
+              >
+                <el-icon><Check /></el-icon>
+                上架
+              </el-button>
+              <el-button type="danger" link @click="handleDelete(row)">
+                <el-icon><Delete /></el-icon>
+                删除
+              </el-button>
+            </template>
+          </el-table-column>
+        </el-table>
+      </div>
 
       <div class="pagination-container">
         <el-pagination
@@ -316,10 +321,13 @@ onMounted(() => {
 <style scoped>
 .product-list {
   height: 100%;
+  display: flex;
+  flex-direction: column;
 }
 
 .search-card {
   margin-bottom: 20px;
+  flex-shrink: 0;
 }
 
 .search-form {
@@ -330,6 +338,22 @@ onMounted(() => {
 
 .table-card {
   background: #fff;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  position: relative;
+}
+
+.table-container {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+
+.table-container :deep(.el-table) {
+  width: 100%;
+  min-height: 100%;
 }
 
 .product-name-cell {
@@ -358,5 +382,12 @@ onMounted(() => {
   display: flex;
   justify-content: flex-end;
   margin-top: 20px;
+  flex-shrink: 0;
+  padding: 15px;
+  background: #fff;
+  border-top: 1px solid #ebeef5;
+  position: sticky;
+  bottom: 0;
+  z-index: 10;
 }
 </style>

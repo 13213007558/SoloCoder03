@@ -109,6 +109,8 @@
             :on-preview="handleImagePreview"
             :on-remove="handleImageRemove"
             :on-exceed="handleExceed"
+            accept="image/jpeg,image/jpg,image/png,image/gif"
+            :before-upload="beforeUpload"
           >
             <el-icon><Plus /></el-icon>
           </el-upload>
@@ -310,6 +312,21 @@ const handleImageRemove = (_file: UploadFile, fileList: UploadUserFile[]) => {
 
 const handleExceed = () => {
   ElMessage.warning('最多只能上传5张图片')
+}
+
+const beforeUpload = (file: File) => {
+  const fileType = file.type
+  const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif']
+  if (!allowedTypes.includes(fileType)) {
+    ElMessage.error('只能上传jpg、png、gif格式的图片')
+    return false
+  }
+  const fileSize = file.size / 1024 / 1024
+  if (fileSize > 5) {
+    ElMessage.error('图片大小不能超过5MB')
+    return false
+  }
+  return true
 }
 
 const handleBack = () => {
